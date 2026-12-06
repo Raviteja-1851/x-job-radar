@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "x-job-radar"
+version = "0.1.0"
+description = "Find hiring posts on X, extract structured roles with Grok, and rank them for the Jev job router."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Raviteja Bejawada" }]
+keywords = ["x", "twitter", "jobs", "grok", "xai", "agents"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "pyyaml>=6",
+  "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+xjr = "x_job_radar.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Raviteja-1851/x-job-radar"
+Repository = "https://github.com/Raviteja-1851/x-job-radar"
+Jev = "https://github.com/Raviteja-1851/jev-job-router"
+Pipeline = "https://github.com/Raviteja-1851/agentic-apply-orchestrator"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+x_job_radar = ["py.typed", "data/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

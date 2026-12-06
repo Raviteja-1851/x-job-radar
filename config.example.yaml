@@ -1,0 +1,68 @@
+# Copy to config.yaml and edit. The candidate block is a fictional example
+# used only to show fit scoring. It is not a résumé and not a real person.
+
+queries:
+  - >-
+    ("we're hiring" OR "we are hiring" OR "my team is hiring" OR "now hiring")
+    ("AI engineer" OR "ML engineer" OR "machine learning engineer")
+    -is:retweet lang:en
+  - >-
+    ("open role" OR "join our team")
+    ("LLM engineer" OR "applied AI" OR "agentic")
+    -is:retweet lang:en
+
+target_roles:
+  - AI Engineer
+  - Machine Learning Engineer
+  - LLM Engineer
+  - Applied AI Engineer
+
+excluded_keywords:
+  - unpaid
+  - c2c
+  - volunteer
+  - crypto airdrop
+
+search:
+  since: 24h
+  max_results: 50
+  lang: en
+
+grok:
+  # Any model id the xAI chat-completions API currently accepts.
+  model: grok-4-fast
+  max_posts: 40
+  temperature: 0
+  min_confidence: 0.45
+  retries: 3
+
+pricing:
+  # Estimates for the run log only. Replace with the current xAI list price
+  # for grok.model. These numbers are not fetched from the API.
+  input_usd_per_million: 0.20
+  output_usd_per_million: 0.50
+
+candidate:
+  label: example-profile
+  years_experience: 4
+  skills:
+    - Python
+    - agents
+    - RAG
+    - automation
+    - LLM
+  prefer_us: true
+  prefer_remote: true
+  needs_sponsorship: true
+  acceptable_seniority:
+    - junior
+    - mid
+    - senior
+  blocked_seniority:
+    - intern
+    - staff
+    - principal
+    - lead
+    - manager
+    - director
+  max_required_years: 5
